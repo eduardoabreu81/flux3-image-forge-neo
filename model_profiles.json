@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "profiles": [
+    {"preset": "flux3", "name": "Base", "values": {"sampler": "Euler", "scheduler": "FLUX.3", "steps": 50, "cfg": 4}}
+  ]
+}
