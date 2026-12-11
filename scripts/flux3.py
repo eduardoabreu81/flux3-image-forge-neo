@@ -26,3 +26,11 @@ except Exception:
     print("[FLUX 3] failed to enable, Forge Neo is unchanged:")
     traceback.print_exc()
 
+if ENABLED:
+    try:
+        from forge_flux3.native import presets
+
+        presets.hook()  # Forge Neo's preset registry: on every load, since a UI reload clears the callbacks
+    except Exception as e:
+        print(f"[FLUX 3] could not add its UI preset: {e}")
+
