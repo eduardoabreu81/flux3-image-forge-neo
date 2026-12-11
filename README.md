@@ -37,7 +37,7 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 
 ### v0.2.0 - Forge Neo's New Presets
 
-- **Works with Forge Neo's new UI presets** - after Forge Neo's [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680) the extension stayed disabled; it now loads on the new Forge Neo and on older ones. The preset is now called **FLUX.3 Image** and shows in Forge's **Presets Editor**, where you can change it or save your own variants
+- **Works with Forge Neo's new UI presets** - after Forge Neo's [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680) the extension stayed disabled; it now loads on the new Forge Neo and on older ones. The preset is now called **FLUX.3 Image** and shows in Forge's **Preset Editor**, where you can change it or save your own variants
 - **Base suggestion for Model Profiles** - with [Model Profiles](https://github.com/eduardoabreu81/sd-model-profiles-neo) installed, a **Base** profile is suggested for the base checkpoint: Euler, FLUX.3, 50 steps, CFG 4
 
 ### v0.1.2 - Black Forest Labs' New Defaults
