@@ -50,7 +50,7 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 - **Reference images** - edit a picture, or combine up to 10 of them, with img2img and ImageStitch.
 - **Layout by boxes** - place, add, move or remove things by giving their boxes in the prompt.
 - **Draw the boxes with the mouse** - with the companion [Regional Boxes](https://github.com/eduardoabreu81/sd-regional-boxes-neo) extension.
-- **flux3 UI preset** and **FLUX.3** schedule - ready to generate.
+- **FLUX.3 Image UI preset** and **FLUX.3** schedule - ready to generate.
 - **Older GPUs** - works on cards without bf16 (RTX 20xx), tested on an 8 GB RTX 2070.
 
 ---
@@ -131,7 +131,7 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 
 Files with `-base-` in the name are the base model; the others are the distilled model. Files downloaded under the old names keep working: among those, `_sd_` marks the distilled model.
 
-6. Pick the **flux3** UI preset, the checkpoint, and the text encoder and autoencoder under **VAE / Text Encoder**
+6. Pick the **FLUX.3 Image** UI preset (**flux3** on an older Forge Neo), the checkpoint, and the text encoder and autoencoder under **VAE / Text Encoder**
 
 ---
 
