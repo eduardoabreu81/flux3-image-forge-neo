@@ -8,7 +8,7 @@
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
@@ -36,10 +36,12 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 
 ## 🆕 What's New
 
-### v0.2.0 - Forge Neo's New Presets
+### v0.3.0 - Runs On reForge
 
-- **Works with Forge Neo's new UI presets** - after Forge Neo's [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680) the extension stayed disabled; it now loads on the new Forge Neo and on older ones. The preset is now called **FLUX.3 Image** and shows in Forge's **Preset Editor**, where you can change it or save your own variants
-- **Base suggestion for Model Profiles** - with [Model Profiles](https://github.com/eduardoabreu81/sd-model-profiles-neo) installed, a **Base** profile is suggested for the base checkpoint: Euler, FLUX.3, 50 steps, CFG 4
+- **Runs on reForge** - the same install now also works on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Panchovix, Gradio 6), which loads FLUX 3 on ComfyUI's code; the extension adds only what reForge lacks and changes no reForge file
+- **Reference images on reForge** - reForge's own field (up to three), each brought down to about one megapixel on the 16-pixel grid before the autoencoder
+- **Layout by Boxes on reForge** - the JSON that sd-dynamic-prompts breaks is put back together before the prompt is encoded
+- **Forge Neo unchanged** - everything works as in v0.2.0
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/flux3-image-forge-neo/wiki/Changelog) on the wiki.
 
