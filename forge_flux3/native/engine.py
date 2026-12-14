@@ -13,7 +13,7 @@ from backend.patcher.clip import CLIP
 from backend.patcher.unet import UnetPatcher
 from backend.patcher.vae import VAE
 
-from . import lora
+from . import lora, memory
 from .model import Flux3
 from .text_engine import PAD_MULTIPLE, Flux3TextEngine
 
@@ -37,6 +37,9 @@ class Flux3Engine(ForgeDiffusionEngine):
 
         unet = UnetPatcher.from_model(model=huggingface_components["transformer"], diffusers_scheduler=None,
                                       k_predictor=self._get_predictor(), config=estimated_config)
+        # the reference images ride in every sample's sequence: counted in the memory Forge plans for the sampling,
+        # or an edit with a large reference overflows an 8 GB card (memory.py)
+        unet.model.memory_required = memory.with_references(unet.model.memory_required, lambda: dynamic_args.ref_latents)
 
         self.text_engine_flux3 = Flux3TextEngine(text_encoder=clip.cond_stage_model.qwen3vl_4b,
                                                  tokenizer=clip.tokenizer.qwen3vl_4b)
