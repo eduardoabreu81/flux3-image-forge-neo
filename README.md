@@ -26,6 +26,7 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 
 - [What's New](#-whats-new)
 - [Features](#-features)
+- [reForge](#-reforge)
 - [Installation](#-installation)
 - [Recommended Settings](#%EF%B8%8F-recommended-settings)
 - [Tips](#-tips)
@@ -100,6 +101,15 @@ Full version history: [Changelog](https://github.com/eduardoabreu81/flux3-image-
 - Checks your Forge Neo at startup and stays disabled if something it needs is missing
 - Tells you which file is missing under **VAE / Text Encoder** instead of failing with a generic error
 - Other models are not affected
+
+---
+
+## 🔁 reForge
+
+The extension also runs on **[reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)** (Panchovix, Gradio 6), which loads FLUX 3 itself on ComfyUI's code. There the extension adds only what reForge lacks, without changing any reForge file:
+
+- **Reference images** - reForge's own field (up to three), each brought down to about one megapixel on the 16-pixel grid before the autoencoder
+- **Layout by Boxes** - the JSON that sd-dynamic-prompts breaks is put back together before the prompt is encoded
 
 ---
 
