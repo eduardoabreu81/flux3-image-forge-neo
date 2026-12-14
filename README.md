@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.3.1-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.3.2-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
@@ -36,6 +36,11 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 ---
 
 ## 🆕 What's New
+
+### v0.3.2 - Fast Edits On 8 GB Cards
+
+- **Edits with a large reference no longer crawl on 8 GB cards** - on an RTX 2070, an img2img edit (or a large ImageStitch reference) took about 5 minutes, against 25 seconds for a picture with no reference: Forge Neo planned the memory for the picture alone, kept the whole model on the card and ran out of room for the reference. The reference is now counted, and the same edit takes under a minute (46 s of sampling at 1024x1024, 16 steps)
+- Nothing changes for pictures without a reference
 
 ### v0.3.1 - Quiet On reForge
 
