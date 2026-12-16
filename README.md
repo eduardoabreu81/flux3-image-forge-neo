@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.3.2-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.3.3-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
@@ -36,6 +36,11 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 ---
 
 ## 🆕 What's New
+
+### v0.3.3 - Edits With Any Seed
+
+- **Edits with the seed that made the picture come out right** - editing a picture with the seed and size that made it gave a harsher picture with dull, dirty colors: a red car asked to be yellow came out ochre. Any seed works now, on Forge Neo and on reForge. Edits with the same seed and settings as before come out different; text-to-image pictures stay the same, pixel for pixel
+- **The second reference is no longer ignored** - with the seed that had made the first picture, an edit with two references could leave the second one out: asked for both cars on the road, it drew only the first
 
 ### v0.3.2 - Fast Edits On 8 GB Cards
 
@@ -81,6 +86,10 @@ Full version history: [Changelog](https://github.com/eduardoabreu81/flux3-image-
 - **One picture:** add it in **ImageStitch Integrated** in txt2img, or use it as the img2img input - either way it becomes the reference, and the prompt describes the result
 - **Several pictures:** add them in **ImageStitch Integrated**, in txt2img or img2img, up to 10, and refer to them in the prompt as "the first image", "the second image"...
 - An edit with one reference takes about a minute on an RTX 2070; three references, about a minute and a half
+- **Any seed works**, also the one that made the picture. With the same seed and size, an edit used to start from the very noise its picture grew from and came out harsh and dull. The extension now shuffles the noise of every edit; the same seed and pictures still give the same edit
+
+<p align="center"><img src=".github/images/edit-any-seed.jpg" alt="Four friends in a red convertible on a coastal highway; the edit to a yellow car before, ochre and dull; and the same edit now, bright yellow" width="900"></p>
+<p align="center"><sub>The prompt of the picture with "yellow" in the place of "red", and the seed that made the picture: the picture, the edit before version 0.3.3, and the edit now</sub></p>
 
 ### 📐 Layout by Boxes
 

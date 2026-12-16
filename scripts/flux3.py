@@ -3,7 +3,7 @@
 # when the model gets registered in the checkpoint list. Everything runs in the module scope; any failure leaves
 # Forge Neo unchanged and says so in the console.
 # On reForge (Panchovix), which loads FLUX 3 itself on ComfyUI's code, the extension adds reference pictures and the
-# layout JSON repair only (forge_flux3/reforge.py).
+# layout JSON repair only (forge_flux3/reforge.py). On both, the noise of an edit is shuffled (native/edit_noise.py).
 
 import sys
 import traceback
@@ -49,11 +49,30 @@ if ENABLED and not REFORGE:
     except Exception as e:
         print(f"[FLUX 3] could not add its UI preset: {e}")
 
+if ENABLED and not REFORGE:
+    from modules import scripts
+
+    from forge_flux3.native import edit_noise
+
+    class Flux3Edit(scripts.Script):
+        """Forge Neo, no UI: an edit can use the seed that made its picture (native/edit_noise.py)."""
+
+        def title(self):
+            return "FLUX 3 edit"
+
+        def show(self, is_img2img):
+            return scripts.AlwaysVisible
+
+        def process_before_every_sampling(self, p, *args, **kwargs):
+            if getattr(p.sd_model, "is_flux3", False):
+                edit_noise.shuffle_pass(p, kwargs.get("noise"), p.sd_model.edit_key())
+
 if REFORGE:
     from modules import scripts
 
     class Flux3Layout(scripts.Script):
-        """reForge: repairs the layout JSON after sd-dynamic-prompts has run and before the prompts are encoded."""
+        """reForge: repairs the layout JSON after sd-dynamic-prompts has run and before the prompts are encoded; every
+        generation starts with the seed's own noise, until the recipe gets pictures."""
 
         def title(self):
             return "FLUX 3"
@@ -64,6 +83,12 @@ if REFORGE:
         def ui(self, is_img2img):
             return []
 
+        def process(self, p, *args):
+            reforge.start()
+
         def process_batch(self, p, *args, **kwargs):
             if reforge.is_flux3(p):
                 reforge.repair_prompts(p)
+
+        def postprocess(self, p, processed, *args):
+            reforge.start()

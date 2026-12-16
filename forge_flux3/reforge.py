@@ -8,6 +8,7 @@
 # recipe would encode it at whatever size it was given.
 # It also repairs the bounding-box layout JSON that sd-dynamic-prompts breaks (forge_flux3/native/layout.py), which
 # Forge Neo does in its text engine and reForge has no place for.
+# And it shuffles the noise of an edit by its pictures (native/edit_noise.py), so the seed that made a picture can edit it.
 # All in memory, before any model loads; no reForge file is edited.
 
 import math
@@ -15,6 +16,7 @@ import math
 import torch
 import torch.nn.functional as F
 
+from .native import edit_noise
 from .native.layout import restore_layout_json
 
 TAG = "[FLUX 3]"
@@ -25,6 +27,13 @@ RECIPE_MODULE = "modules_forge.comfy_recipes.flux"
 FUNCTION = "text_encode_flux3_reference"
 MEGAPIXELS = 1.0
 GRID = 16
+
+_generation = {"edit_key": 0}  # what the running generation's noise is shuffled by: the pictures of its edit, 0 without
+
+
+def start() -> None:
+    """A generation begins, or has ended: the seed's own noise, until the recipe gets pictures."""
+    _generation["edit_key"] = 0
 
 
 def available() -> bool:
@@ -81,6 +90,7 @@ def text_encode_flux3_reference(clip, prompt, vae=None, image1=None, image2=None
     conditioning = clip.encode_from_tokens_scheduled(clip.tokenize(prompt))
     pictures = [x for x in (image1, image2, image3, image4, image5, image6, image7, image8, image9, image10) if x is not None]
     if pictures and vae is not None:
+        _generation["edit_key"] = edit_noise.pictures_key(pictures)
         with torch.inference_mode():
             latents = [vae.encode(to_megapixels(x)[..., :3]) for x in pictures]
         conditioning = node_helpers.conditioning_set_values(conditioning, {"reference_latents": latents}, append=True)
@@ -103,6 +113,7 @@ def mark_verified() -> None:
 
 def apply() -> None:
     mark_verified()
+    edit_noise.hook_comfy(lambda: _generation["edit_key"])
     import importlib
 
     from modules_forge import family_hints

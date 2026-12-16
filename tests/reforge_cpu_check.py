@@ -39,8 +39,27 @@ check("reforge.available()", reforge.available())
 problems = reforge.check()
 check("reforge.check() finds nothing missing", not problems, "; ".join(problems))
 check("before apply: reForge shows no reference field for FLUX 3", not family_ui.takes_references(families.describe(comfy.supported_models.Flux3({"image_model": "flux3", "hidden_size": 3072}))))
+import comfy.k_diffusion.sampling  # noqa: E402
+import comfy.sample  # noqa: E402
+
+from forge_flux3.native import edit_noise  # noqa: E402
+
+LATENT = torch.zeros(1, 128, 48, 64)
+PLAIN_NOISE = comfy.sample.prepare_noise(LATENT, 42)
+PLAIN_DRAW = comfy.k_diffusion.sampling.default_noise_sampler(LATENT, seed=42)(1.0, 0.5)
 reforge.apply()
+later = comfy.sample.prepare_noise
+comfy.sample.prepare_noise = lambda *a, **k: later(*a, **k)  # another extension, before the UI reloads
 reforge.apply()
+
+
+def noise_of(key):
+    """Whether reForge's noise is the seed's own, shuffled once by key: the starting one and an ancestral sampler's."""
+    draw = comfy.k_diffusion.sampling.default_noise_sampler(LATENT, seed=42)(1.0, 0.5)
+    return torch.equal(comfy.sample.prepare_noise(LATENT, 42), edit_noise.shuffle(PLAIN_NOISE, key)) and torch.equal(draw, edit_noise.shuffle(PLAIN_DRAW, key))
+
+
+check("noise: the seed's own without an edit", noise_of(0))
 check("recipe registered once", (family_hints.HINTS[reforge.FAMILY].get("recipes") or ()).count(reforge.RECIPE) == 1)
 family = families.describe(comfy.supported_models.Flux3({"image_model": "flux3", "hidden_size": 3072}))
 check("family has the recipe, on by default", reforge.RECIPE in family.recipes and reforge.RECIPE in family.defaults.get("recipes", {}))
@@ -76,7 +95,14 @@ class FakeVae:
 
 
 clip, vae = FakeClip(), FakeVae()
-cond = reforge.text_encode_flux3_reference(clip, "a cat on the sofa", vae=vae, image1=big, image2=torch.rand(1, 800, 600, 4))
+reforge.text_encode_flux3_reference(clip, "a cat on the sofa", vae=vae)
+check("text alone: the seed's own noise", noise_of(0))
+other = torch.rand(1, 800, 600, 4)
+cond = reforge.text_encode_flux3_reference(clip, "a cat on the sofa", vae=vae, image1=big, image2=other)
+key = edit_noise.pictures_key([big, other])
+check("edit: its noise shuffled once by its pictures, after a UI reload too", key != 0 and noise_of(key))
+reforge.start()
+check("the next generation has the seed's own noise again", noise_of(0))
 check("recipe: the prompt as reForge encodes it", clip.text == "a cat on the sofa")
 check("recipe: RGB pictures at about 1 MP to the VAE", all(s[-1] == 3 for s in vae.shapes) and vae.shapes[1][1:3] == (800, 592), str(vae.shapes))
 check("recipe: reference latents on the conditioning", len(cond[0][1].get("reference_latents", [])) == 2)

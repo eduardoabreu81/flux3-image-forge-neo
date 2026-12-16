@@ -13,7 +13,7 @@ from backend.patcher.clip import CLIP
 from backend.patcher.unet import UnetPatcher
 from backend.patcher.vae import VAE
 
-from . import lora, memory
+from . import edit_noise, lora, memory
 from .model import Flux3
 from .text_engine import PAD_MULTIPLE, Flux3TextEngine
 
@@ -81,9 +81,15 @@ class Flux3Engine(ForgeDiffusionEngine):
 
         if _references_enabled():
             sample = samples[0].detach().clone().unsqueeze(0).cpu()
+            edit_noise.mark(sample, x[:1].detach().float().mul(0.5).add(0.5))
             if dynamic_args.is_referencing:
                 self.ref_latents.append(sample)
             else:
                 self.ini_latent = sample
 
         return samples
+
+    def edit_key(self) -> int:
+        """What the noise of the edit about to be sampled is shuffled by (edit_noise.py): the pictures whose latents the
+        DiT reads, 0 for anything else."""
+        return edit_noise.marked_key(dynamic_args.ref_latents)
