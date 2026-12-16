@@ -42,23 +42,6 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 - **Edits with the seed that made the picture come out right** - editing a picture with the seed and size that made it gave a harsher picture with dull, dirty colors: a red car asked to be yellow came out ochre. Any seed works now, on Forge Neo and on reForge. Edits with the same seed and settings as before come out different; text-to-image pictures stay the same, pixel for pixel
 - **The second reference is no longer ignored** - with the seed that had made the first picture, an edit with two references could leave the second one out: asked for both cars on the road, it drew only the first
 
-### v0.3.2 - Fast Edits On 8 GB Cards
-
-- **Edits with a large reference no longer crawl on 8 GB cards** - on an RTX 2070, an img2img edit (or a large ImageStitch reference) took about 5 minutes, against 25 seconds for a picture with no reference: Forge Neo planned the memory for the picture alone, kept the whole model on the card and ran out of room for the reference. The reference is now counted, and the same edit takes under a minute (46 s of sampling at 1024x1024, 16 steps)
-- Nothing changes for pictures without a reference
-
-### v0.3.1 - Quiet On reForge
-
-- **No "not verified" notice on reForge** - reForge lists the extension among its verified third-party scripts, so the "is not verified with third-party scripts" notice it writes on every generation of other families no longer names it
-- **Forge Neo unchanged** - the same pictures as v0.3.0, pixel for pixel
-
-### v0.3.0 - Runs On reForge
-
-- **Runs on reForge** - the same install now also works on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Panchovix, Gradio 6), which loads FLUX 3 on ComfyUI's code; the extension adds only what reForge lacks and changes no reForge file
-- **Reference images on reForge** - reForge's own field (up to three), each brought down to about one megapixel on the 16-pixel grid before the autoencoder
-- **Layout by Boxes on reForge** - the JSON that sd-dynamic-prompts breaks is put back together before the prompt is encoded
-- **Forge Neo unchanged** - everything works as in v0.2.0
-
 Full version history: [Changelog](https://github.com/eduardoabreu81/flux3-image-forge-neo/wiki/Changelog) on the wiki.
 
 ---
