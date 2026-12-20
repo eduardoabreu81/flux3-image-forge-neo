@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.3.3-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.3.4-brightgreen)](https://github.com/eduardoabreu81/flux3-image-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
@@ -37,10 +37,9 @@ Generate with **[FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/fl
 
 ## 🆕 What's New
 
-### v0.3.3 - Edits With Any Seed
+### v0.3.4 - Off reForge's Verified List
 
-- **Edits with the seed that made the picture come out right** - editing a picture with the seed and size that made it gave a harsher picture with dull, dirty colors: a red car asked to be yellow came out ochre. Any seed works now, on Forge Neo and on reForge. Edits with the same seed and settings as before come out different; text-to-image pictures stay the same, pixel for pixel
-- **The second reference is no longer ignored** - with the seed that had made the first picture, an edit with two references could leave the second one out: asked for both cars on the road, it drew only the first
+- **Off reForge's list of verified scripts** - the extension no longer adds itself to it, so reForge decides which scripts it has verified. reForge's notice about scripts not verified with a model family may name this extension again
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/flux3-image-forge-neo/wiki/Changelog) on the wiki.
 
