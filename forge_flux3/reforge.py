@@ -20,7 +20,6 @@ from .native import edit_noise
 from .native.layout import restore_layout_json
 
 TAG = "[FLUX 3]"
-SCRIPT_TITLE = "FLUX 3"  # the title of the extension's script, as reForge lists it
 FAMILY = "Flux3"
 RECIPE = "flux3_reference"
 RECIPE_MODULE = "modules_forge.comfy_recipes.flux"
@@ -97,22 +96,7 @@ def text_encode_flux3_reference(clip, prompt, vae=None, image1=None, image2=None
     return conditioning
 
 
-def mark_verified() -> None:
-    """Puts the extension's script in reForge's list of verified third-party scripts, for every family: it acts on
-    FLUX 3 only and does nothing on the others, so reForge's "not verified with third-party scripts" notice, written
-    on every generation of a family reForge has not verified, need not name it."""
-    try:
-        from modules_forge import feature_gate
-    except Exception:
-        return
-    entries = tuple(getattr(feature_gate, "VERIFIED_THIRD_PARTY", None) or ())
-    pattern = SCRIPT_TITLE.lower()
-    if all(entry[0] != pattern for entry in entries):
-        feature_gate.VERIFIED_THIRD_PARTY = entries + ((pattern, "*"),)
-
-
 def apply() -> None:
-    mark_verified()
     edit_noise.hook_comfy(lambda: _generation["edit_key"])
     import importlib
 
